@@ -1,0 +1,18 @@
+# This is Git's per-user configuration file.
+[user]
+	name = Samuel Lesuffleur
+	email = samuel.lesuffleur@entalpic.ai
+# Please adapt and uncomment the following lines:
+#	name = Samuel Lesuffleur
+#	email = samuel.lesuffleur@entalpic.ai
+[alias]
+    co = checkout
+    br = branch
+    ci = commit
+    st = status
+    sq = commit --amend --no-edit
+    poh = push origin HEAD
+    pohf = push origin HEAD --force-with-lease
+    squash = commit --amend --no-edit
+    pushf = push --force-with-lease
+    up = !git fetch origin && git rebase origin/main
