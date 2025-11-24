@@ -172,7 +172,17 @@ Update when:
 - Complex algorithms: Add inline comments explaining "why", not "what"
 - Type hints: Required for all function signatures
 
-## 7. Development Workflow
+## 7. Agentic Development Workflow
+
+### Git operations
+
+Never commit or push changes except if said explicitly in the last context.
+
+### Context7 - Accessing documentation for dependencies
+
+Always use context7 when I need code generation, setup or configuration steps, or
+library/API documentation. This means you should automatically use the Context7 MCP
+tools to resolve library id and get library docs without me having to explicitly ask.
 
 ### Standard Process
 
