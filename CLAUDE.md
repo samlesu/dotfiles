@@ -8,6 +8,7 @@ This file contains coding standards, conventions, and workflows for this project
 - **Accuracy**: Implement only what the user explicitly requests. Don't invent features or make assumptions.
 - **Minimalism**: Do only what is needed now. Don't anticipate future requirements or potential problems.
 - **Simplicity**: Keep code straightforward and easy to understand. Avoid over-engineering.
+- **Compliance**: Always run `make all` before finishing a task to ensure code quality and compliance with standards.
 
 ## 2. Code Architecture & Style
 
@@ -21,6 +22,11 @@ This file contains coding standards, conventions, and workflows for this project
 - Functions/variables: `snake_case`
 - Constants: `UPPER_SNAKE_CASE`
 - Private members: `_leading_underscore`
+
+## Naming Guidelines
+- Methods and classe should have a verb
+- Variables should have descriptive names
+- Avoid abbreviations unless they are well-known (e.g., `url`, `api`)
 
 ### Constants
 Define at module level immediately after imports:
@@ -95,25 +101,22 @@ except Exception:
 - Principle: Logging is for developers, output is for users
 
 ### Code Comments
+- Use google style for docstrings
 - Use comments to explain "why" something is done, not "what" it does
 - Avoid obvious comments that repeat the code
 - Use inline comments sparingly, only for complex logic
+- Do not use separator comments (e.g., `# ---` or `# ===`) in code files
+- Public functions and classes: Require docstrings
+- Don't add inline comments for simple code
+- Complex algorithms: Add inline comments explaining "why", not "what"
 
-## 3. Tools & Frameworks
+## 3. Frameworks stack
 
-### Standard Stack
 - **Data models**: pydantic (for validation and serialization)
 - **CLI**: typer (for command-line interfaces)
 - **Web server**: FastAPI (for REST APIs)
 - **Testing**: pytest (with top-level test functions and fixtures)
 - **Commands**: Makefile (for build and development commands)
-
-### When to Use What
-- Need data validation? → Use pydantic models
-- Building a CLI tool? → Use typer with rich output
-- Creating an API? → Use FastAPI with pydantic models
-- Writing tests? → Use pytest with fixtures for setup/teardown
-- Need to run a command? → Use Makefile for consistency
 
 ## 4. Testing Requirements
 
@@ -139,9 +142,10 @@ make test          # Run all tests
 
 ### Standard Commands
 ```bash
+make all       # Run all checks (lint, format, typecheck, test)
 make lint      # Run linting (flake8, mypy, etc.)
 make format    # Auto-format code (black, isort, etc.)
-make tyepcheck # Typecheck through mypy
+make typecheck # Typecheck through mypy
 make test      # Run full test suite
 ```
 
@@ -156,21 +160,14 @@ Update when:
 - All PRs must pass CI checks before merging
 - CI typically runs: lint, format check, and full test suite
 
-## 6. Documentation Requirements
+## 6. Repository/project requirements
 
 ### When to Update README.md
-Update when:
-- Adding features users need to know about
-- Changing setup or installation steps
-- Modifying usage instructions or examples
-- Adding new dependencies
-
-### Code Documentation
-- Use google style for docstrings
-- Public functions and classes: Require docstrings
-- Don't add inline comments for simple code
-- Complex algorithms: Add inline comments explaining "why", not "what"
-- Type hints: Required for all function signatures
+The README.md is targetting developers, not end-users. Update it when:
+- Adding new features that require setup or configuration
+- Changing existing features that affect setup or usage
+- Modifying installation instructions
+- Adding new commands or tools that developers need to know about
 
 ## 7. Agentic Development Workflow
 
@@ -186,25 +183,7 @@ tools to resolve library id and get library docs without me having to explicitly
 
 ### Standard Process
 
-```bash
-# 1. Create feature branch
-git checkout -b feat/your-feature-name
-
-# 2. Make changes following guidelines in this file
-
-# 3. Review changes against CLAUDE.md standards
-
-# 4. Verify code quality
-make lint
-make test
-
-# 5. Commit and push
-git add .
-git commit -m "feat: add your feature description"
-git push origin feat/your-feature-name
-
-# 6. Create PR with proper title and description
-```
+Always run `make all` before finishing any task to ensure code quality and compliance with standards.
 
 ### Commit Message Format
 Use conventional commits:
@@ -236,3 +215,10 @@ Keep descriptions concise—match length to complexity. Never state what CI veri
 - Code is linted (`make lint`)
 - Documentation updated (if needed)
 - Reference related issues (e.g., "Closes #123")
+
+## 8. Frequent Agentic mistakes
+
+- Do unrelated changes:
+  - Rename varibales - that's not part of the task
+- Import should be at the top of the file
+- Add unused arguments to functions - add arguments only if they are strictly necesary
