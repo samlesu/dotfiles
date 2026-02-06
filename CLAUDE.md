@@ -140,6 +140,11 @@ make test          # Run all tests
 
 **Always use Makefile commands**—never run tools directly.
 
+### Dependencies and Lock File
+- Use `uv add <package>` to add dependencies and `uv remove <package>` to remove them
+- The lock file (`uv.lock`) should only be modified through uv commands, never manually
+- Keep dependencies sorted alphabetically in `pyproject.toml`
+
 ### Standard Commands
 ```bash
 make all       # Run all checks (lint, format, typecheck, test)
